@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js build output
+.next/
+**/.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+**/.env
+!**/.env.example
+
+# Temporary uploaded audio files
+awaaz-api/uploads/*
+!awaaz-api/uploads/.gitkeep
+
+# Testing & logs
+coverage/
+test-results/
+playwright-report/
+*.log
+npm-debug.log*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+groups:
+  - name: awaaz-business
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(awaaz_http_request_duration_seconds_count{status=~'5..'}[1m])) / sum(rate(awaaz_http_request_duration_seconds_count[1m])) > 0.05
+        for: 1m
+        labels: { severity: page }
+        annotations: { summary: '5xx error rate above 5% for 1 minute' }
+
+      - alert: SlowP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(awaaz_http_request_duration_seconds_bucket[1m]))) > 0.3
+        for: 2m
+        labels: { severity: ticket }
+        annotations: { summary: 'p95 latency above 300ms for 2 minutes' }
